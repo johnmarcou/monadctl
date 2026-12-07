@@ -502,7 +502,6 @@ EOF
   ufw allow ssh
   ufw allow 8000
   ufw allow 8001
-  ufw allow 8002
   ufw --force enable
 
   OTEL_VERSION="0.139.0"
@@ -565,7 +564,6 @@ EOF
       monad-sign-name-record \
         --ip "$NODE_IP" \
         --tcp-port 8000 \
-        --udp-port 8000 \
         --authenticated-udp-port 8001 \
         --keystore-path /home/monad/monad-bft/config/id-secp \
         --password "${KEYSTORE_PASSWORD}" \
@@ -577,7 +575,6 @@ EOF
         --ip "$NODE_IP" \
         --tcp-port 8000 \
         --authenticated-udp-port 8001 \
-        --direct-udp-port 8002 \
         --keystore-path /home/monad/monad-bft/config/id-secp \
         --password "${KEYSTORE_PASSWORD}" \
         --self-record-seq-num "${SEQ_NUM}"
@@ -586,12 +583,6 @@ EOF
 
   node_name_val="$(hostname)"
   self_address=$(printf '%s\n' "$sig_out" | grep '^self_address' | cut -d'"' -f2)
-  if [[ "$NETWORK" == "mainnet" ]]; then
-    self_tcp_port=$(printf '%s\n' "$sig_out" | grep '^self_tcp_port' | awk '{print $3}' || true)
-    if [[ -n "$self_tcp_port" && "$self_address" != *:* ]]; then
-      self_address="${self_address}:${self_tcp_port}"
-    fi
-  fi
   self_record_seq_num=$(printf '%s\n' "$sig_out" | grep '^self_record_seq_num' | awk '{print $3}')
   self_name_record_sig=$(printf '%s\n' "$sig_out" | grep '^self_name_record_sig' | cut -d'"' -f2)
 
