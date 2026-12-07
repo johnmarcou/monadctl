@@ -497,7 +497,7 @@ EOF
   sleep 2
   ls -l /dev/triedb
 
-  monad-mpt --storage /dev/triedb --create
+  monad-mpt --storage /dev/triedb --state-machine monad --create
 
   ufw allow ssh
   ufw allow 8000
