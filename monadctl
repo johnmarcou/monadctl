@@ -559,27 +559,15 @@ EOF
   set -x
   NODE_IP="$(curl -s4 ifconfig.me)"
 
-  if [[ "$NETWORK" == "mainnet" ]]; then
-    sig_out="$(
-      monad-sign-name-record \
-        --ip "$NODE_IP" \
-        --tcp-port 8000 \
-        --authenticated-udp-port 8001 \
-        --keystore-path /home/monad/monad-bft/config/id-secp \
-        --password "${KEYSTORE_PASSWORD}" \
-        --self-record-seq-num "${SEQ_NUM}"
-    )"
-  else
-    sig_out="$(
-      monad-sign-name-record \
-        --ip "$NODE_IP" \
-        --tcp-port 8000 \
-        --authenticated-udp-port 8001 \
-        --keystore-path /home/monad/monad-bft/config/id-secp \
-        --password "${KEYSTORE_PASSWORD}" \
-        --self-record-seq-num "${SEQ_NUM}"
-    )"
-  fi
+  sig_out="$(
+    monad-sign-name-record \
+      --ip "$NODE_IP" \
+      --tcp-port 8000 \
+      --authenticated-udp-port 8001 \
+      --keystore-path /home/monad/monad-bft/config/id-secp \
+      --password "${KEYSTORE_PASSWORD}" \
+      --self-record-seq-num "${SEQ_NUM}"
+  )"
 
   node_name_val="$(hostname)"
   self_address=$(printf '%s\n' "$sig_out" | grep '^self_address' | cut -d'"' -f2)
